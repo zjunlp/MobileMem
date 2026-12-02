@@ -6,6 +6,11 @@
     zh: { textual: "文本记忆", multimodal: "多模态记忆" },
   };
 
+  const textualSolutionLabels = {
+    en: { open: "Open-source solution", closed: "Closed-source solution · OmniMemory" },
+    zh: { open: "开源方案", closed: "闭源方案 · OmniMemory机构" },
+  };
+
   const groupLabels = {
     en: { task: "Task", overall: "Overall" },
     zh: { task: "任务", overall: "总体" },
@@ -865,7 +870,7 @@
     );
   };
 
-  const makeMethodCell = (row, lang) => {
+  const makeMethodCell = (row, lang, benchmark) => {
     const cell = document.createElement("td");
     cell.className = "method-column";
     const content = document.createElement("span");
@@ -878,7 +883,10 @@
       method.rel = "noopener noreferrer";
     }
     const family = document.createElement("small");
-    family.textContent = familyLabels[lang][row.family];
+    family.textContent =
+      benchmark.label === "MobileMem-Text"
+        ? textualSolutionLabels[lang][row.method === "OmniMemory" ? "closed" : "open"]
+        : familyLabels[lang][row.family];
     content.append(method, family);
     cell.append(content);
     return cell;
@@ -911,7 +919,7 @@
         const rank = document.createElement("td");
         rank.className = "rank-column";
         rank.textContent = String(index + 1).padStart(2, "0");
-        tableRow.append(rank, makeMethodCell(row, lang));
+        tableRow.append(rank, makeMethodCell(row, lang, benchmark));
 
         benchmark.metrics.forEach((scoreMetric) => {
           const score = document.createElement("td");
