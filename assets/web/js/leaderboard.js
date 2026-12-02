@@ -8,7 +8,7 @@
 
   const textualSolutionLabels = {
     en: { open: "Open-source solution", closed: "Closed-source solution · OmniMemory" },
-    zh: { open: "开源方案", closed: "闭源方案 · OmniMemory" },
+    zh: { open: "开源方案", closed: "闭源方案 · OmniMemory机构" },
   };
 
   const groupLabels = {
