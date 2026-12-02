@@ -39,6 +39,7 @@
 ---
 
 ## 🔥 News
+- **2026-12-01** — Our paper _MobileMem-Agent_ has been accepted by AAAI 2027 Demo.
 - **2026-09-30** — We released a structured Chinese version of the dataset and benchmark.
 - **2026-08-18** — We have officially released our [technical report](https://arxiv.org/abs/2608.13606v2).
 - **2026-08-01** — We publicly release the MobileMem dataset.
