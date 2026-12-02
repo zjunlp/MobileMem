@@ -456,12 +456,21 @@ tr[data-family="multimodal"] .method-cell::before {
   background: var(--coral);
 }
 
-.method-cell strong {
+.method-cell strong,
+.method-cell a {
   overflow: hidden;
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
+}
+
+.method-cell a {
+  text-decoration: none;
+}
+
+.method-cell a:hover {
+  text-decoration: underline;
 }
 
 .method-cell small {

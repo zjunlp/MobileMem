@@ -49,10 +49,11 @@
   ];
 
   const createRows = (entries, metrics) =>
-    entries.map(([family, backbone, method, scores], sourceOrder) => ({
+    entries.map(([family, backbone, method, scores, methodUrl], sourceOrder) => ({
       family,
       backbone,
       method,
+      methodUrl,
       sourceOrder,
       values: Object.fromEntries(metrics.map((metric, index) => [metric.key, scores[index]])),
     }));
@@ -659,6 +660,40 @@
           "11183.79",
         ],
       ],
+      // The six OmniMemory subtypes in “Others” cover 46 questions (9 + 9 + 10 + 13 + 3 + 2).
+      // Aggregate correct counts are 42/46 for GPT-4.1-mini and 43/46 for GPT-5.4-mini.
+      [
+        "textual",
+        "gpt41mini",
+        "OmniMemory",
+        [
+          "87.72",
+          "80.31",
+          "73.12",
+          "91.67",
+          "70.59",
+          "77.36",
+          "91.30",
+          "83.47",
+        ],
+        "https://www.omnimemory.cn/zh",
+      ],
+      [
+        "textual",
+        "gpt54",
+        "OmniMemory",
+        [
+          "81.57",
+          "76.64",
+          "66.67",
+          "87.50",
+          "73.53",
+          "81.13",
+          "93.48",
+          "79.38",
+        ],
+        "https://www.omnimemory.cn/zh",
+      ],
     ],
     textualMetrics,
   );
@@ -853,8 +888,13 @@
     cell.className = "method-column";
     const content = document.createElement("span");
     content.className = "method-cell";
-    const method = document.createElement("strong");
+    const method = row.methodUrl ? document.createElement("a") : document.createElement("strong");
     method.textContent = row.method;
+    if (row.methodUrl) {
+      method.href = row.methodUrl;
+      method.target = "_blank";
+      method.rel = "noopener noreferrer";
+    }
     const family = document.createElement("small");
     family.textContent = familyLabels[lang][row.family];
     content.append(method, family);
