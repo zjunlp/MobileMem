@@ -1,12 +1,7 @@
 /** MobileMem benchmark leaderboards. */
 
 (() => {
-  const familyLabels = {
-    en: { textual: "Textual memory", multimodal: "Multimodal memory" },
-    zh: { textual: "文本记忆", multimodal: "多模态记忆" },
-  };
-
-  const textualSolutionLabels = {
+  const solutionLabels = {
     en: { open: "Open-source solution", closed: "Closed-source solution · OmniMemory" },
     zh: { open: "开源方案", closed: "闭源方案 · OmniMemory机构" },
   };
@@ -54,14 +49,17 @@
   ];
 
   const createRows = (entries, metrics) =>
-    entries.map(([family, backbone, method, scores, methodUrl], sourceOrder) => ({
-      family,
-      backbone,
-      method,
-      methodUrl,
-      sourceOrder,
-      values: Object.fromEntries(metrics.map((metric, index) => [metric.key, scores[index]])),
-    }));
+    entries.map(
+      ([family, backbone, method, scores, methodUrl, solutionType = "open"], sourceOrder) => ({
+        family,
+        backbone,
+        method,
+        methodUrl,
+        solutionType,
+        sourceOrder,
+        values: Object.fromEntries(metrics.map((metric, index) => [metric.key, scores[index]])),
+      }),
+    );
 
   const omniRows = createRows(
     [
@@ -196,6 +194,14 @@
         "qwen",
         "M²A",
         ["0.82", "1.06", "2.33", "8.98", "16.42", "4.91", "2.75", "5.40", "10.54"],
+      ],
+      [
+        "textual",
+        "gpt54",
+        "OmniMemory",
+        ["60.75", "62.64", "53.86", "35.71", "9.69", "66.07", "41.78", "47.30", "20.11"],
+        "https://www.omnimemory.cn/zh",
+        "closed",
       ],
     ],
     omniMetrics,
@@ -334,6 +340,14 @@
         "qwen",
         "M²A",
         ["0.47", "0.77", "1.37", "12.89", "6.56", "10.20", "4.20", "4.46"],
+      ],
+      [
+        "textual",
+        "gpt54",
+        "OmniMemory",
+        ["64.72", "67.01", "60.27", "43.71", "79.51", "12.94", "37.30", "51.47"],
+        "https://www.omnimemory.cn/zh",
+        "closed",
       ],
     ],
     lightQuestionsMetrics,
@@ -673,6 +687,7 @@
         "OmniMemory",
         ["87.72", "80.31", "73.12", "91.67", "70.59", "77.36", "91.30", "83.47"],
         "https://www.omnimemory.cn/zh",
+        "closed",
       ],
       [
         "textual",
@@ -680,6 +695,7 @@
         "OmniMemory",
         ["81.57", "76.64", "66.67", "87.50", "73.53", "81.13", "93.48", "79.38"],
         "https://www.omnimemory.cn/zh",
+        "closed",
       ],
     ],
     textualMetrics,
@@ -883,10 +899,7 @@
       method.rel = "noopener noreferrer";
     }
     const family = document.createElement("small");
-    family.textContent =
-      benchmark.label === "MobileMem-Text"
-        ? textualSolutionLabels[lang][row.method === "OmniMemory" ? "closed" : "open"]
-        : familyLabels[lang][row.family];
+    family.textContent = solutionLabels[lang][row.solutionType];
     content.append(method, family);
     cell.append(content);
     return cell;
