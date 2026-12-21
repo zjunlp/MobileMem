@@ -2,8 +2,16 @@
 
 (() => {
   const solutionLabels = {
-    en: { open: "Open-source solution", closed: "Closed-source solution · OmniMemory" },
-    zh: { open: "开源方案", closed: "闭源方案 · OmniMemory机构" },
+    en: {
+      open: "Open-source solution",
+      closed: "Closed-source solution · OmniMemory",
+      closed_memiris: "Closed-source solution · ChipBagel AI Infra Team",
+    },
+    zh: {
+      open: "开源方案",
+      closed: "闭源方案 · OmniMemory机构",
+      closed_memiris: "闭源方案 · ChipBagel AI Infra 团队",
+    },
   };
 
   const groupLabels = {
@@ -696,6 +704,22 @@
         ["81.57", "76.64", "66.67", "87.50", "73.53", "81.13", "93.48", "79.38"],
         "https://www.omnimemory.cn/zh",
         "closed",
+      ],
+      [
+        "textual",
+        "gpt41mini",
+        "MemIris",
+        ["94.65", "93.44", "83.87", "87.50", "91.18", "87.74", "86.96", "92.49"],
+        "https://chipbagel.com",
+        "closed_memiris",
+      ],
+      [
+        "textual",
+        "gpt54",
+        "MemIris",
+        ["94.80", "91.34", "78.49", "95.83", "94.12", "87.74", "86.96", "91.81"],
+        "https://chipbagel.com",
+        "closed_memiris",
       ],
     ],
     textualMetrics,
